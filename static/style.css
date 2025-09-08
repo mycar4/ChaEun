@@ -132,6 +132,45 @@ body {
 }
 
 .weather-error {
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.region-selector {
+    margin-bottom: 8px;
+    text-align: right;
+}
+
+.region-selector select {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    color: white;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    outline: none;
+}
+
+.region-selector select:focus {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.region-selector select option {
+    background: #2563eb;
+    color: white;
+}
+
+.weather-region {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    margin-bottom: 4px;
+    text-align: right;
+}
+
+.weather-error {
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.8rem;
     text-align: center;

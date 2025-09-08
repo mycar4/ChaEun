@@ -6,9 +6,11 @@ class ChatBot {
         this.loadingIndicator = document.getElementById('loadingIndicator');
         this.downloadSection = document.querySelector('.download-section');
         this.weatherInfo = document.getElementById('weatherInfo');
+        this.currentRegion = '서울';
         
         this.initializeEventListeners();
         this.initializeScrollObserver();
+        this.loadRegions();
         this.loadWeatherInfo();
         this.scrollToBottom();
     }
@@ -156,9 +158,49 @@ class ChatBot {
         }, 100);
     }
 
+    async loadRegions() {
+        try {
+            const response = await fetch('/weather/regions');
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                this.regions = data.regions;
+                this.createRegionSelector();
+            }
+        } catch (error) {
+            console.error('지역 정보 로딩 오류:', error);
+        }
+    }
+
+    createRegionSelector() {
+        const weatherInfo = this.weatherInfo;
+        const selectorHtml = `
+            <div class="region-selector">
+                <select id="regionSelect" onchange="chatBot.changeRegion(this.value)">
+                    ${this.regions.map(region => 
+                        `<option value="${region}" ${region === this.currentRegion ? 'selected' : ''}>${region}</option>`
+                    ).join('')}
+                </select>
+            </div>
+        `;
+        
+        // 기존 셀렉터가 있으면 제거
+        const existingSelector = weatherInfo.querySelector('.region-selector');
+        if (existingSelector) {
+            existingSelector.remove();
+        }
+        
+        weatherInfo.insertAdjacentHTML('afterbegin', selectorHtml);
+    }
+
+    async changeRegion(region) {
+        this.currentRegion = region;
+        await this.loadWeatherInfo();
+    }
+
     async loadWeatherInfo() {
         try {
-            const response = await fetch('/weather', {
+            const response = await fetch(`/weather?region=${this.currentRegion}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -179,7 +221,7 @@ class ChatBot {
     }
 
     displayWeatherInfo(weatherData) {
-        const { temperature, condition, humidity, precipitation } = weatherData;
+        const { temperature, condition, humidity, precipitation, region } = weatherData;
         
         // 날씨 상태에 따른 아이콘 선택
         let weatherIcon = 'fas fa-sun';
@@ -191,8 +233,12 @@ class ChatBot {
             weatherIcon = 'fas fa-cloud';
         }
 
-        this.weatherInfo.innerHTML = `
+        // 기존 지역 셀렉터 유지
+        const regionSelector = this.weatherInfo.querySelector('.region-selector');
+        
+        const weatherContent = `
             <div class="weather-content">
+                <div class="weather-region">${region || this.currentRegion}</div>
                 <div class="weather-main">
                     <i class="${weatherIcon} weather-icon"></i>
                     <span>${temperature}°C</span>
@@ -202,6 +248,17 @@ class ChatBot {
                 </div>
             </div>
         `;
+        
+        if (regionSelector) {
+            this.weatherInfo.innerHTML = regionSelector.outerHTML + weatherContent;
+        } else {
+            this.weatherInfo.innerHTML = weatherContent;
+        }
+        
+        // 이벤트 리스너 재설정
+        if (this.regions) {
+            this.createRegionSelector();
+        }
     }
 
     displayWeatherError() {
@@ -215,8 +272,9 @@ class ChatBot {
 }
 
 // DOM이 로드되면 채팅봇 초기화
+let chatBot;
 document.addEventListener('DOMContentLoaded', () => {
-    new ChatBot();
+    chatBot = new ChatBot();
     
     // Service Worker 제거됨 - 불필요한 오류 방지
 });
