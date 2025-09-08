@@ -39,10 +39,32 @@ def chat():
         weather_keywords = ['날씨', '기온', '비', '눈', '맑', '흐림', '구름', '온도', '습도']
         if any(keyword in user_message for keyword in weather_keywords):
             from weather_client import weather_client
-            weather_info = weather_client.get_weather_forecast()
+            
+            # 지역 추출 시도
+            region = None
+            for region_name in weather_client.regions.keys():
+                if region_name in user_message:
+                    region = region_name
+                    break
+            
+            # 내일/중기예보 관련 키워드 체크
+            mid_keywords = ['내일', '모레', '이번주', '다음주', '며칠', '앞으로', '중기', '예보']
+            is_mid_forecast = any(keyword in user_message for keyword in mid_keywords)
+            
+            weather_info = ""
+            if is_mid_forecast:
+                # 중기예보 조회
+                mid_forecast = weather_client.get_mid_forecast(region)
+                if mid_forecast:
+                    weather_info += f"[중기예보: {mid_forecast}]\n\n"
+            
+            # 현재 날씨도 함께 제공
+            current_weather = weather_client.get_weather_forecast(region)
+            if current_weather:
+                weather_info += f"[현재 날씨: {current_weather}]"
+            
             if weather_info:
-                # 날씨 정보를 포함한 메시지로 수정
-                user_message_with_weather = f"{user_message}\n\n[현재 날씨 정보: {weather_info}]"
+                user_message_with_weather = f"{user_message}\n\n{weather_info}"
                 bot_response = generate_chat_response(user_message_with_weather)
             else:
                 bot_response = generate_chat_response(user_message)
@@ -67,15 +89,17 @@ def chat():
 def get_weather():
     """날씨 정보 API 엔드포인트"""
     try:
+        region = request.args.get('region', '서울')
         from weather_client import weather_client
-        weather_info = weather_client.get_weather_forecast()
+        weather_info = weather_client.get_weather_forecast(region)
 
         if weather_info:
             # 날씨 정보 파싱
-            weather_data = parse_weather_for_header(weather_info)
+            weather_data = parse_weather_for_header(weather_info, region)
             return jsonify({
                 'status': 'success',
-                'weather': weather_data
+                'weather': weather_data,
+                'region': region
             })
         else:
             return jsonify({
@@ -89,7 +113,49 @@ def get_weather():
             'message': '날씨 서비스 오류'
         })
 
-def parse_weather_for_header(weather_text):
+@app.route('/weather/regions', methods=['GET'])
+def get_regions():
+    """지원 지역 목록 API 엔드포인트"""
+    try:
+        from weather_client import weather_client
+        return jsonify({
+            'status': 'success',
+            'regions': list(weather_client.regions.keys())
+        })
+    except Exception as e:
+        logging.error(f"지역 목록 조회 오류: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': '지역 정보 오류'
+        })
+
+@app.route('/weather/mid', methods=['GET'])
+def get_mid_forecast():
+    """중기예보 API 엔드포인트"""
+    try:
+        region = request.args.get('region', '서울')
+        from weather_client import weather_client
+        mid_forecast = weather_client.get_mid_forecast(region)
+
+        if mid_forecast:
+            return jsonify({
+                'status': 'success',
+                'forecast': mid_forecast,
+                'region': region
+            })
+        else:
+            return jsonify({
+                'status': 'error',
+                'message': '중기예보 정보를 가져올 수 없습니다.'
+            })
+    except Exception as e:
+        logging.error(f"중기예보 조회 오류: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': '중기예보 서비스 오류'
+        })
+
+def parse_weather_for_header(weather_text, region='서울'):
     """헤더용 날씨 정보 파싱"""
     try:
         # 기본값
@@ -97,7 +163,8 @@ def parse_weather_for_header(weather_text):
             'temperature': 'N/A',
             'condition': '정보없음',
             'humidity': 'N/A',
-            'precipitation': '0'
+            'precipitation': '0',
+            'region': region
         }
 
         lines = weather_text.split('\n')
@@ -122,7 +189,8 @@ def parse_weather_for_header(weather_text):
             'temperature': 'N/A',
             'condition': '정보없음',
             'humidity': 'N/A',
-            'precipitation': '0'
+            'precipitation': '0',
+            'region': region
         }
 
 if __name__ == '__main__':
