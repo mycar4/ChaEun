@@ -238,13 +238,12 @@ class ChatBot {
         
         const weatherContent = `
             <div class="weather-content">
-                <div class="weather-region">${region || this.currentRegion}</div>
                 <div class="weather-main">
                     <i class="${weatherIcon} weather-icon"></i>
                     <span>${temperature}°C</span>
                 </div>
                 <div class="weather-details">
-                    ${condition} · 습도 ${humidity}%
+                    ${region || this.currentRegion} · ${condition}
                 </div>
             </div>
         `;

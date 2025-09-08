@@ -143,22 +143,24 @@ body {
 
 .weather-content {
     color: white;
-    font-size: 0.85rem;
-    line-height: 1.4;
-}
-
-.weather-content .weather-main {
-    font-weight: 600;
-    margin-bottom: 4px;
+    font-size: 0.8rem;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
+    white-space: nowrap;
+}
+
+.weather-content .weather-main {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .weather-content .weather-details {
     font-size: 0.75rem;
-    opacity: 0.9;
+    opacity: 0.8;
 }
 
 .weather-icon {
