@@ -41,10 +41,10 @@ class ChatBot {
         const scrollHeight = this.chatMessages.scrollHeight;
         const clientHeight = this.chatMessages.clientHeight;
         
-        // 스크롤이 하단 90% 이상에 도달했을 때 다운로드 버튼 표시
+        // 스크롤이 하단 99% 이상에 도달했을 때 다운로드 버튼 표시
         const scrollPercentage = (scrollTop + clientHeight) / scrollHeight;
         
-        if (scrollPercentage >= 0.9 && this.downloadSection) {
+        if (scrollPercentage >= 0.99 && this.downloadSection) {
             this.downloadSection.classList.add('visible');
         } else if (this.downloadSection) {
             this.downloadSection.classList.remove('visible');
