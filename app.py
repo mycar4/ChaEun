@@ -20,16 +20,24 @@ def index():
 def chat():
     """챗봇 메시지 처리 엔드포인트"""
     try:
+        logging.info("채팅 요청을 받았습니다.")
         data = request.get_json()
+        logging.info(f"받은 데이터: {data}")
+        
         if not data or 'message' not in data:
+            logging.error("메시지가 없음")
             return jsonify({'error': '메시지가 필요합니다.'}), 400
         
         user_message = data['message'].strip()
         if not user_message:
+            logging.error("빈 메시지")
             return jsonify({'error': '빈 메시지는 처리할 수 없습니다.'}), 400
+        
+        logging.info(f"사용자 메시지: {user_message}")
         
         # Gemini API를 통해 응답 생성
         bot_response = generate_chat_response(user_message)
+        logging.info(f"봇 응답 생성 완료: {bot_response[:50]}...")
         
         return jsonify({
             'response': bot_response,
