@@ -241,6 +241,45 @@ body {
     transform: scale(1.02);
 }
 
+/* 다운로드 섹션 */
+.download-section {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.download-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.download-button:hover {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    text-decoration: none;
+    color: white;
+}
+
+.download-button:active {
+    transform: translateY(0);
+}
+
+.download-button i {
+    font-size: 1rem;
+}
+
 /* 입력 영역 */
 .chat-input-container {
     padding: 20px 24px;
