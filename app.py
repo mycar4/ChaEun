@@ -35,8 +35,20 @@ def chat():
         
         logging.info(f"사용자 메시지: {user_message}")
         
-        # Gemini API를 통해 응답 생성
-        bot_response = generate_chat_response(user_message)
+        # 날씨 관련 질문 체크
+        weather_keywords = ['날씨', '기온', '비', '눈', '맑', '흐림', '구름', '온도', '습도']
+        if any(keyword in user_message for keyword in weather_keywords):
+            from weather_client import weather_client
+            weather_info = weather_client.get_weather_forecast()
+            if weather_info:
+                # 날씨 정보를 포함한 메시지로 수정
+                user_message_with_weather = f"{user_message}\n\n[현재 날씨 정보: {weather_info}]"
+                bot_response = generate_chat_response(user_message_with_weather)
+            else:
+                bot_response = generate_chat_response(user_message)
+        else:
+            # Gemini API를 통해 응답 생성
+            bot_response = generate_chat_response(user_message)
         logging.info(f"봇 응답 생성 완료: {bot_response[:50]}...")
         
         return jsonify({
