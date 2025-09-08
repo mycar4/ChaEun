@@ -88,8 +88,12 @@ class ChatBot {
         messageDiv.appendChild(avatarDiv);
         messageDiv.appendChild(contentDiv);
         
-        // 로딩 인디케이터 앞에 삽입
-        this.chatMessages.insertBefore(messageDiv, this.loadingIndicator);
+        // 안전하게 메시지 추가
+        if (this.loadingIndicator && this.loadingIndicator.parentNode === this.chatMessages) {
+            this.chatMessages.insertBefore(messageDiv, this.loadingIndicator);
+        } else {
+            this.chatMessages.appendChild(messageDiv);
+        }
         this.scrollToBottom();
     }
 
