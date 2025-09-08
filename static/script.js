@@ -1,0 +1,161 @@
+class ChatBot {
+    constructor() {
+        this.messageInput = document.getElementById('messageInput');
+        this.sendButton = document.getElementById('sendButton');
+        this.chatMessages = document.getElementById('chatMessages');
+        this.loadingIndicator = document.getElementById('loadingIndicator');
+        
+        this.initializeEventListeners();
+        this.scrollToBottom();
+    }
+
+    initializeEventListeners() {
+        // 전송 버튼 클릭 이벤트
+        this.sendButton.addEventListener('click', () => this.sendMessage());
+        
+        // Enter 키 이벤트
+        this.messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                this.sendMessage();
+            }
+        });
+        
+        // 입력 필드 포커스 시 스크롤
+        this.messageInput.addEventListener('focus', () => {
+            setTimeout(() => this.scrollToBottom(), 300);
+        });
+    }
+
+    async sendMessage() {
+        const message = this.messageInput.value.trim();
+        if (!message) return;
+
+        // 사용자 메시지 추가
+        this.addMessage(message, 'user');
+        this.messageInput.value = '';
+        this.setLoading(true);
+
+        try {
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: message })
+            });
+
+            const data = await response.json();
+
+            if (data.status === 'success') {
+                this.addMessage(data.response, 'bot');
+            } else {
+                this.addMessage(data.error || '죄송합니다. 오류가 발생했습니다.', 'bot', true);
+            }
+        } catch (error) {
+            console.error('채팅 오류:', error);
+            this.addMessage('네트워크 오류가 발생했습니다. 인터넷 연결을 확인해 주세요.', 'bot', true);
+        } finally {
+            this.setLoading(false);
+        }
+    }
+
+    addMessage(text, sender, isError = false) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}-message`;
+        
+        // 메시지 아바타
+        const avatarDiv = document.createElement('div');
+        avatarDiv.className = 'message-avatar';
+        avatarDiv.innerHTML = sender === 'bot' 
+            ? '<i class="fas fa-user-circle"></i>' 
+            : '<i class="fas fa-user"></i>';
+        
+        // 메시지 내용
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'message-content';
+        
+        if (isError) {
+            contentDiv.style.background = '#fee2e2';
+            contentDiv.style.color = '#dc2626';
+            contentDiv.style.borderLeft = '3px solid #dc2626';
+        }
+        
+        // 텍스트 처리 (줄바꿈 및 마크다운 스타일 처리)
+        const formattedText = this.formatMessage(text);
+        contentDiv.innerHTML = `<p>${formattedText}</p>`;
+        
+        messageDiv.appendChild(avatarDiv);
+        messageDiv.appendChild(contentDiv);
+        
+        // 로딩 인디케이터 앞에 삽입
+        this.chatMessages.insertBefore(messageDiv, this.loadingIndicator);
+        this.scrollToBottom();
+    }
+
+    formatMessage(text) {
+        return text
+            // 줄바꿈 처리
+            .replace(/\n/g, '<br>')
+            // 볼드 텍스트 (**text** -> <strong>text</strong>)
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            // 이탤릭 텍스트 (*text* -> <em>text</em>)
+            .replace(/\*(.*?)\*/g, '<em>$1</em>')
+            // 하이퍼링크 (http:// 또는 https://)
+            .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    }
+
+    setLoading(isLoading) {
+        if (isLoading) {
+            this.loadingIndicator.classList.remove('hidden');
+            this.sendButton.disabled = true;
+            this.messageInput.disabled = true;
+        } else {
+            this.loadingIndicator.classList.add('hidden');
+            this.sendButton.disabled = false;
+            this.messageInput.disabled = false;
+            this.messageInput.focus();
+        }
+        this.scrollToBottom();
+    }
+
+    scrollToBottom() {
+        setTimeout(() => {
+            this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+        }, 100);
+    }
+}
+
+// DOM이 로드되면 채팅봇 초기화
+document.addEventListener('DOMContentLoaded', () => {
+    new ChatBot();
+    
+    // 서비스 워커 등록 (PWA 지원)
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(err => {
+            console.log('Service Worker 등록 실패:', err);
+        });
+    }
+});
+
+// 페이지 가시성 변경 시 스크롤 조정
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+        setTimeout(() => {
+            const chatMessages = document.getElementById('chatMessages');
+            if (chatMessages) {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }, 100);
+    }
+});
+
+// 윈도우 리사이즈 시 스크롤 조정
+window.addEventListener('resize', () => {
+    setTimeout(() => {
+        const chatMessages = document.getElementById('chatMessages');
+        if (chatMessages) {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    }, 100);
+});

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>차은수 작가 챗봇</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- 헤더 -->
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="artist-info">
+                    <i class="fas fa-palette header-icon"></i>
+                    <div class="artist-details">
+                        <h1 class="artist-name">차은수 작가</h1>
+                        <p class="artist-school">서울공연예술고등학교 무대미술과 2학년</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 채팅 영역 -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>안녕하세요! 저는 서울공연예술고등학교 무대미술과 2학년 차은수입니다. 제 작품과 무대미술에 대해 무엇이든 질문해 주세요.</p>
+                    </div>
+                </div>
+                
+                <div class="artwork-showcase">
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">
+                            <i class="fas fa-star"></i>
+                            최근 작품: "모든 가치의 전복"
+                        </h3>
+                        <p class="artwork-description">
+                            니체의 철학에서 영감을 받아 창작한 작품입니다. 낡은 가치를 극복하고 새로운 가치를 창조하려는 인간의 의지를 표현했습니다.
+                        </p>
+                    </div>
+                    <div class="artwork-image">
+                        <img src="https://storage.googleapis.com/g-gim-canvas-image-uploads/8-e5659223-2895-4673-a4e7-38600d8b449b" 
+                             alt="모든 가치의 전복" 
+                             class="artwork-img"
+                             loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 입력 영역 -->
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <input type="text" 
+                       id="messageInput" 
+                       placeholder="질문을 입력하세요..." 
+                       class="message-input"
+                       autocomplete="off">
+                <button id="sendButton" class="send-button" type="button">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 로딩 인디케이터 -->
+        <div id="loadingIndicator" class="loading-indicator hidden">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="message-content">
+                    <div class="typing-animation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <p>답변을 생성하고 있습니다...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
