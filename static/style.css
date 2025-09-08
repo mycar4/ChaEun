@@ -61,6 +61,7 @@ body {
 .header-content {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 16px;
 }
 
@@ -85,6 +86,55 @@ body {
     font-size: 0.9rem;
     opacity: 0.9;
     font-weight: 300;
+}
+
+/* 날씨 정보 스타일 */
+.weather-info {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius-sm);
+    padding: 12px 16px;
+    min-width: 200px;
+    text-align: right;
+}
+
+.weather-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
+
+.weather-content {
+    color: white;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.weather-content .weather-main {
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.weather-content .weather-details {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+.weather-icon {
+    font-size: 1.2rem;
+}
+
+.weather-error {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    text-align: center;
 }
 
 /* 채팅 메시지 영역 */
@@ -415,12 +465,24 @@ body {
         padding: 16px 20px;
     }
     
+    .header-content {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    
     .artist-name {
         font-size: 1.3rem;
     }
     
     .artist-school {
         font-size: 0.8rem;
+    }
+    
+    .weather-info {
+        align-self: stretch;
+        text-align: center;
+        min-width: auto;
     }
     
     .chat-messages {
