@@ -48,11 +48,28 @@ def generate_chat_response(user_message: str) -> str:
             )
         )
 
-        if response and response.text:
-            return response.text.strip()
+        logging.info(f"API 응답 받음: {response}")
+        
+        if response:
+            logging.info(f"Response 객체 존재함")
+            if hasattr(response, 'text') and response.text:
+                logging.info(f"응답 텍스트: {response.text[:100]}...")
+                return response.text.strip()
+            elif hasattr(response, 'candidates') and response.candidates:
+                logging.info("candidates에서 응답 추출 시도")
+                candidate = response.candidates[0]
+                if hasattr(candidate, 'content') and candidate.content:
+                    if hasattr(candidate.content, 'parts') and candidate.content.parts:
+                        text_content = candidate.content.parts[0].text
+                        logging.info(f"추출된 응답: {text_content[:100]}...")
+                        return text_content.strip()
+            logging.error("응답은 있지만 텍스트 내용을 찾을 수 없음")
+            return "죄송합니다. 응답을 처리하는 중 문제가 발생했습니다."
         else:
+            logging.error("응답이 없음")
             return "죄송합니다. 지금은 답변을 생성할 수 없습니다. 잠시 후 다시 시도해 주세요."
 
     except Exception as e:
         logging.error(f"Gemini API 호출 오류: {str(e)}")
+        logging.error(f"오류 타입: {type(e)}")
         return "죄송합니다. 기술적인 문제로 답변을 생성할 수 없습니다. 잠시 후 다시 시도해 주세요."
