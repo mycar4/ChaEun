@@ -12,7 +12,7 @@ class ChatBot {
         this.initializeScrollObserver();
         this.loadRegions();
         this.loadWeatherInfo();
-        this.scrollToBottom();
+        this.scrollToTop();
     }
 
     initializeEventListeners() {
@@ -27,9 +27,13 @@ class ChatBot {
             }
         });
         
-        // 입력 필드 포커스 시 스크롤
+        // 입력 필드 포커스 시 스크롤 (메시지가 있을 때만 하단으로)
         this.messageInput.addEventListener('focus', () => {
-            setTimeout(() => this.scrollToBottom(), 300);
+            const chatContent = this.chatMessages.querySelector('.chat-content');
+            const hasMessages = chatContent && chatContent.children.length > 1; // welcome-message 제외
+            if (hasMessages) {
+                setTimeout(() => this.scrollToBottom(), 300);
+            }
         });
     }
 
@@ -154,6 +158,13 @@ class ChatBot {
             this.messageInput.focus();
         }
         this.scrollToBottom();
+    }
+
+    scrollToTop() {
+        setTimeout(() => {
+            this.chatMessages.scrollTop = 0;
+            this.checkScrollPosition();
+        }, 100);
     }
 
     scrollToBottom() {
