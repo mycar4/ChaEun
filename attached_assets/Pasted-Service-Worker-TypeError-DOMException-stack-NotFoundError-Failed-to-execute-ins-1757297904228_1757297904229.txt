@@ -1,0 +1,40 @@
+Service Worker 등록 실패: 
+TypeError {}
+DOMException {}
+stack: "NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.↵ at ChatBot.addMessage (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:92:27)↵ at ChatBot.sendMessage (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:35:14)↵ at HTMLInputElement.<anonymous> (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:20:22)"
+get stack: ƒ ()
+set stack: ƒ ()
+[[Prototype]]: DOMException
+
+DOMException {}
+
+at t.value (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:17465)
+at new t (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:12630)
+at t.value (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:32766)
+at https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:34400
+DOMException {}
+
+at t.value (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:17465)
+at new t (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:12630)
+at t.value (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:32766)
+at https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:34400
+DOMException {}
+stack: "NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.↵ at ChatBot.addMessage (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:92:27)↵ at ChatBot.sendMessage (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:35:14)↵ at HTMLButtonElement.<anonymous> (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:14:62)"
+get stack: ƒ ()
+length: 0
+name: ""
+[[Prototype]]: ƒ ()
+set stack: ƒ ()
+[[Prototype]]: DOMException
+
+DOMException {}
+stack: "NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.↵ at ChatBot.addMessage (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:92:27)↵ at ChatBot.sendMessage (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:35:14)↵ at HTMLButtonElement.<anonymous> (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:14:62)"
+get stack: ƒ ()
+set stack: ƒ ()
+[[Prototype]]: DOMException
+
+DOMException {}
+stack: "NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.↵ at ChatBot.addMessage (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:92:27)↵ at ChatBot.sendMessage (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:35:14)↵ at HTMLButtonElement.<anonymous> (https://6110ae12-110b-422c-94b7-1bdee08d0bfd-00-1ll2iiphl4jhb.janeway.replit.dev/static/script.js:14:62)"
+get stack: ƒ ()
+set stack: ƒ ()
+[[Prototype]]: DOMException
