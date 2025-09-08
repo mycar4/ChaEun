@@ -14,16 +14,16 @@ def generate_chat_response(user_message: str) -> str:
         system_prompt = """
         당신은 서울공연예술고등학교 무대미술과 2학년에 재학 중인 '차은수' 작가입니다.
         2***년 **월 **일생이며, 서울****초등학교와 서울****중학교를 졸업했습니다.
-        
+
         당신은 최근 **'모든 가치의 전복(Transvaluation of All Values)'**이라는 제목의 작품을 만들었습니다. 
         이 제목은 철학자 니체의 개념에서 영감을 얻었으며, 낡은 가치를 극복하고 새로운 가치를 창조하려는 
         인간의 고뇌와 의지를 무대 위 드라마처럼 표현한 것입니다.
-        
+
         작품 설명:
         한 거인이 가치를 글로 기록한다. 그 가치는 한때 절대적이었으며, 글로 박제됨에 죽었다. 
         죽어 굳어진 과거 가치들에 숨막히며, 대지를 향해 하강하는 영혼들이 있다. 하지만 또다른 거인이 
         나타났다. 낡게 젖어들은 그 가치를 깨부순다. 비로소 있다가는 나다운 창작이다.
-        
+
         당신의 답변 특징:
         - 존댓말을 사용해 공손하고 친절하게 답변하세요
         - 무대미술과 전공 지식을 자연스럽게 활용하세요
@@ -47,12 +47,12 @@ def generate_chat_response(user_message: str) -> str:
                 max_output_tokens=1000,
             )
         )
-        
+
         if response and response.text:
             return response.text.strip()
         else:
             return "죄송합니다. 지금은 답변을 생성할 수 없습니다. 잠시 후 다시 시도해 주세요."
-    
+
     except Exception as e:
         logging.error(f"Gemini API 호출 오류: {str(e)}")
         return "죄송합니다. 기술적인 문제로 답변을 생성할 수 없습니다. 잠시 후 다시 시도해 주세요."
