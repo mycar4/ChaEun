@@ -23,18 +23,18 @@ def chat():
         logging.info("채팅 요청을 받았습니다.")
         data = request.get_json()
         logging.info(f"받은 데이터: {data}")
-        
+
         if not data or 'message' not in data:
             logging.error("메시지가 없음")
             return jsonify({'error': '메시지가 필요합니다.'}), 400
-        
+
         user_message = data['message'].strip()
         if not user_message:
             logging.error("빈 메시지")
             return jsonify({'error': '빈 메시지는 처리할 수 없습니다.'}), 400
-        
+
         logging.info(f"사용자 메시지: {user_message}")
-        
+
         # 날씨 관련 질문 체크
         weather_keywords = ['날씨', '기온', '비', '눈', '맑', '흐림', '구름', '온도', '습도']
         if any(keyword in user_message for keyword in weather_keywords):
@@ -50,18 +50,80 @@ def chat():
             # Gemini API를 통해 응답 생성
             bot_response = generate_chat_response(user_message)
         logging.info(f"봇 응답 생성 완료: {bot_response[:50]}...")
-        
+
         return jsonify({
             'response': bot_response,
             'status': 'success'
         })
-    
+
     except Exception as e:
         logging.error(f"채팅 처리 중 오류 발생: {str(e)}")
         return jsonify({
             'error': '죄송합니다. 답변을 생성하는 데 문제가 발생했습니다.',
             'status': 'error'
         }), 500
+
+@app.route('/weather', methods=['GET'])
+def get_weather():
+    """날씨 정보 API 엔드포인트"""
+    try:
+        from weather_client import weather_client
+        weather_info = weather_client.get_weather_forecast()
+
+        if weather_info:
+            # 날씨 정보 파싱
+            weather_data = parse_weather_for_header(weather_info)
+            return jsonify({
+                'status': 'success',
+                'weather': weather_data
+            })
+        else:
+            return jsonify({
+                'status': 'error',
+                'message': '날씨 정보를 가져올 수 없습니다.'
+            })
+    except Exception as e:
+        logging.error(f"날씨 정보 조회 오류: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': '날씨 서비스 오류'
+        })
+
+def parse_weather_for_header(weather_text):
+    """헤더용 날씨 정보 파싱"""
+    try:
+        # 기본값
+        weather_data = {
+            'temperature': 'N/A',
+            'condition': '정보없음',
+            'humidity': 'N/A',
+            'precipitation': '0'
+        }
+
+        lines = weather_text.split('\n')
+        for line in lines:
+            if '기온:' in line:
+                temp = line.split('기온:')[1].strip().replace('°C', '')
+                weather_data['temperature'] = temp
+            elif '하늘상태:' in line:
+                condition = line.split('하늘상태:')[1].strip()
+                weather_data['condition'] = condition
+            elif '습도:' in line:
+                humidity = line.split('습도:')[1].strip().replace('%', '')
+                weather_data['humidity'] = humidity
+            elif '강수확률:' in line:
+                precipitation = line.split('강수확률:')[1].strip().replace('%', '')
+                weather_data['precipitation'] = precipitation
+
+        return weather_data
+    except Exception as e:
+        logging.error(f"날씨 데이터 파싱 오류: {str(e)}")
+        return {
+            'temperature': 'N/A',
+            'condition': '정보없음',
+            'humidity': 'N/A',
+            'precipitation': '0'
+        }
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

@@ -5,9 +5,11 @@ class ChatBot {
         this.chatMessages = document.getElementById('chatMessages');
         this.loadingIndicator = document.getElementById('loadingIndicator');
         this.downloadSection = document.querySelector('.download-section');
+        this.weatherInfo = document.getElementById('weatherInfo');
         
         this.initializeEventListeners();
         this.initializeScrollObserver();
+        this.loadWeatherInfo();
         this.scrollToBottom();
     }
 
@@ -152,6 +154,63 @@ class ChatBot {
             this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
             this.checkScrollPosition();
         }, 100);
+    }
+
+    async loadWeatherInfo() {
+        try {
+            const response = await fetch('/weather', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            const data = await response.json();
+
+            if (data.status === 'success' && data.weather) {
+                this.displayWeatherInfo(data.weather);
+            } else {
+                this.displayWeatherError();
+            }
+        } catch (error) {
+            console.error('날씨 정보 로딩 오류:', error);
+            this.displayWeatherError();
+        }
+    }
+
+    displayWeatherInfo(weatherData) {
+        const { temperature, condition, humidity, precipitation } = weatherData;
+        
+        // 날씨 상태에 따른 아이콘 선택
+        let weatherIcon = 'fas fa-sun';
+        if (condition.includes('비') || condition.includes('소나기')) {
+            weatherIcon = 'fas fa-cloud-rain';
+        } else if (condition.includes('눈')) {
+            weatherIcon = 'fas fa-snowflake';
+        } else if (condition.includes('구름') || condition.includes('흐림')) {
+            weatherIcon = 'fas fa-cloud';
+        }
+
+        this.weatherInfo.innerHTML = `
+            <div class="weather-content">
+                <div class="weather-main">
+                    <i class="${weatherIcon} weather-icon"></i>
+                    <span>${temperature}°C</span>
+                </div>
+                <div class="weather-details">
+                    ${condition} · 습도 ${humidity}%
+                </div>
+            </div>
+        `;
+    }
+
+    displayWeatherError() {
+        this.weatherInfo.innerHTML = `
+            <div class="weather-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>날씨 정보 없음</span>
+            </div>
+        `;
     }
 }
 
