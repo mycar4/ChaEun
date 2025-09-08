@@ -116,9 +116,14 @@ class ChatBot {
         messageDiv.appendChild(avatarDiv);
         messageDiv.appendChild(contentDiv);
         
+        // 채팅 컨텐츠 영역 찾기
+        const chatContent = this.chatMessages.querySelector('.chat-content');
+        
         // 안전하게 메시지 추가
-        if (this.loadingIndicator && this.loadingIndicator.parentNode === this.chatMessages) {
-            this.chatMessages.insertBefore(messageDiv, this.loadingIndicator);
+        if (this.loadingIndicator && this.loadingIndicator.parentNode === chatContent) {
+            chatContent.insertBefore(messageDiv, this.loadingIndicator);
+        } else if (chatContent) {
+            chatContent.appendChild(messageDiv);
         } else {
             this.chatMessages.appendChild(messageDiv);
         }

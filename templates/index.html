@@ -10,36 +10,37 @@
 </head>
 <body>
     <div class="chat-container">
-        <!-- 헤더 -->
-        <div class="chat-header">
-            <div class="header-content">
-                <div class="artist-info">
-                    <div class="artist-profile">
-                        <img src="{{ url_for('static', filename='images/cha_profile.jpg') }}" 
-                             alt="차은수 작가 프로필" 
-                             class="artist-profile-img"
-                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="artist-profile-fallback" style="display: none;">
-                            <i class="fas fa-palette header-icon"></i>
+        <!-- 채팅 영역 -->
+        <div class="chat-messages" id="chatMessages">
+            <!-- 헤더 -->
+            <div class="chat-header">
+                <div class="header-content">
+                    <div class="artist-info">
+                        <div class="artist-profile">
+                            <img src="{{ url_for('static', filename='images/cha_profile.jpg') }}" 
+                                 alt="차은수 작가 프로필" 
+                                 class="artist-profile-img"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="artist-profile-fallback" style="display: none;">
+                                <i class="fas fa-palette header-icon"></i>
+                            </div>
+                        </div>
+                        <div class="artist-details">
+                            <h1 class="artist-name">차은수 작가</h1>
+                            <p class="artist-school">서울소재 예술고등학교 무대미술과 2학년</p>
                         </div>
                     </div>
-                    <div class="artist-details">
-                        <h1 class="artist-name">차은수 작가</h1>
-                        <p class="artist-school">서울소재 예술고등학교 무대미술과 2학년</p>
-                    </div>
-                </div>
-                <div class="weather-info" id="weatherInfo">
-                    <div class="weather-loading">
-                        <i class="fas fa-spinner fa-spin"></i>
-                        <span>날씨 정보 로딩중...</span>
+                    <div class="weather-info" id="weatherInfo">
+                        <div class="weather-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <span>날씨 정보 로딩중...</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-
-        <!-- 채팅 영역 -->
-        <div class="chat-messages" id="chatMessages">
-            <div class="welcome-message">
+            
+            <div class="chat-content">
+                <div class="welcome-message">
                 <div class="message bot-message">
                     <div class="message-avatar">
                         <i class="fas fa-user-circle"></i>
@@ -77,6 +78,7 @@
                             </a>
                         </div>
                     </div>
+                </div>
                 </div>
             </div>
         </div>
