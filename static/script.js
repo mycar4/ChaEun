@@ -275,8 +275,6 @@ class ChatBot {
 let chatBot;
 document.addEventListener('DOMContentLoaded', () => {
     chatBot = new ChatBot();
-    
-    // Service Worker 제거됨 - 불필요한 오류 방지
 });
 
 // 페이지 가시성 변경 시 스크롤 조정
