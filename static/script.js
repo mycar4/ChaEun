@@ -134,12 +134,7 @@ class ChatBot {
 document.addEventListener('DOMContentLoaded', () => {
     new ChatBot();
     
-    // 서비스 워커 등록 (PWA 지원)
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js').catch(err => {
-            console.log('Service Worker 등록 실패:', err);
-        });
-    }
+    // Service Worker 제거됨 - 불필요한 오류 방지
 });
 
 // 페이지 가시성 변경 시 스크롤 조정
