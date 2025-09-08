@@ -71,6 +71,40 @@ body {
     gap: 16px;
 }
 
+.artist-profile {
+    position: relative;
+}
+
+.artist-profile-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.artist-profile-img:hover {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.artist-profile-fallback {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.artist-profile-fallback .header-icon {
+    font-size: 1.8rem;
+    opacity: 0.9;
+}
+
 .header-icon {
     font-size: 2.5rem;
     opacity: 0.9;

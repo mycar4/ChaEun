@@ -14,7 +14,15 @@
         <div class="chat-header">
             <div class="header-content">
                 <div class="artist-info">
-                    <i class="fas fa-palette header-icon"></i>
+                    <div class="artist-profile">
+                        <img src="{{ url_for('static', filename='images/cha_profile.jpg') }}" 
+                             alt="차은수 작가 프로필" 
+                             class="artist-profile-img"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="artist-profile-fallback" style="display: none;">
+                            <i class="fas fa-palette header-icon"></i>
+                        </div>
+                    </div>
                     <div class="artist-details">
                         <h1 class="artist-name">차은수 작가</h1>
                         <p class="artist-school">서울소재 예술고등학교 무대미술과 2학년</p>
