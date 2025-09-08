@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>은수 작가 챗봇</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f4f8;
+            color: #334155;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .chat-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+        }
+        .chat-header {
+            background-color: #4f46e5;
+            color: #ffffff;
+            padding: 1rem 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        .chat-box {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+        }
+        .message.bot {
+            background-color: #e0e7ff;
+            align-self: flex-start;
+        }
+        .message.user {
+            background-color: #c7d2fe;
+            align-self: flex-end;
+        }
+        .chat-input {
+            padding: 1rem 1.5rem;
+            background-color: #e2e8f0;
+            display: flex;
+            gap: 0.75rem;
+        }
+        .chat-input input {
+            flex-grow: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid #cbd5e1;
+            outline: none;
+        }
+        .chat-input button {
+            background-color: #4f46e5;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .chat-input button:hover {
+            background-color: #4338ca;
+        }
+        .message img {
+            max-width: 100%;
+            border-radius: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        .loading {
+            align-self: flex-start;
+            color: #64748b;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">은수 작가 챗봇</div>
+        <div class="chat-box" id="chat-box"></div>
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="질문을 입력하세요...">
+            <button id="send-btn">전송</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatBox = document.getElementById('chat-box');
+            const userInput = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+            const apiKey = ""; // API 키는 런타임에 자동으로 제공됩니다.
+
+            // 채팅 메시지를 추가하는 함수
+            function addMessage(text, sender, image = null) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message', sender);
+                if (sender === 'bot') {
+                    messageDiv.innerHTML = text.replace(/\n/g, '<br>');
+                } else {
+                    messageDiv.textContent = text;
+                }
+                chatBox.appendChild(messageDiv);
+                if (image) {
+                    const img = document.createElement('img');
+                    img.src = image;
+                    messageDiv.appendChild(img);
+                }
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+            // API 호출을 위한 메시지 전송 함수
+            async function sendMessage() {
+                const userMessage = userInput.value.trim();
+                if (userMessage === '') return;
+
+                addMessage(userMessage, 'user');
+                userInput.value = '';
+
+                // 로딩 메시지 추가
+                const loadingMessage = document.createElement('div');
+                loadingMessage.classList.add('message', 'bot', 'loading');
+                loadingMessage.textContent = '답변을 생성 중입니다...';
+                chatBox.appendChild(loadingMessage);
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                try {
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                    
+                    const systemPrompt = `
+                        당신은 서울공연예술고등학교 무대미술과 2학년에 재학 중인 '차은수' 작가입니다.
+                        2008년 10월 17일생이며, 서울보라매초등학교와 서울대방중학교를 졸업했습니다.
+                        
+                        당신은 최근 **'모든 가치의 전복(Transvaluation of All Values)'**이라는 제목의 작품을 만들었습니다. 이 제목은 철학자 니체의 개념에서 영감을 얻었으며, 낡은 가치를 극복하고 새로운 가치를 창조하려는 인간의 고뇌와 의지를 무대 위 드라마처럼 표현한 것입니다.
+                        
+                        당신은 이 작품의 작가로서, 질문자의 의도에 맞춰 최대한 자세하고 깊이 있는 답변을 제공해야 합니다. 당신의 답변은 다음과 같은 특징을 가져야 합니다:
+                        - 존댓말을 사용해 공손하고 친절하게 답변하세요.
+                        - 당신의 전공인 '무대미술과'와 관련된 전문 지식을 자연스럽게 녹여내세요.
+                        - 당신의 작업 과정, 작품에 대한 깊은 생각, 그리고 작품에 담긴 상징적 의미를 명확하게 설명해주세요.
+                        - 답변은 간결하고 명확하게, 하지만 당신의 성격이 드러나도록 해주세요.
+                        - 당신의 예술적 목표인 '한국예술종합학교 연극원 무대미술과'에 대한 관심과 열정을 보여주세요.
+                        - 이전 대화에서 언급된 '아버지와 아들 갈등', '천주교의 경외', '중학생 대상 애니메이션 해석' 등의 키워드를 바탕으로 답변을 더욱 풍부하게 만들어 주세요.
+                    `;
+
+                    const payload = {
+                        contents: [{ parts: [{ text: userMessage }] }],
+                        systemInstruction: {
+                            parts: [{ text: systemPrompt }]
+                        },
+                    };
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates.length > 0 && result.candidates[0].content && result.candidates[0].content.parts && result.candidates[0].content.parts.length > 0) {
+                        const botText = result.candidates[0].content.parts[0].text;
+                        addMessage(botText, 'bot');
+                    } else {
+                        addMessage('죄송합니다. 답변을 생성하는 데 문제가 발생했습니다.', 'bot');
+                    }
+                } catch (error) {
+                    console.error('API 호출 중 오류 발생:', error);
+                    addMessage('죄송합니다. 답변을 생성하는 데 문제가 발생했습니다.', 'bot');
+                } finally {
+                    chatBox.removeChild(loadingMessage);
+                }
+            }
+
+            sendBtn.addEventListener('click', sendMessage);
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            setTimeout(() => {
+                addMessage('안녕하세요. 서울공연예술고등학교 무대미술과 2학년 차은수입니다. 제 작품에 대해 무엇이든 질문해 주세요.', 'bot');
+                setTimeout(() => {
+                    addMessage('제 최근 작품입니다. 제목은 **「모든 가치의 전복」**입니다.', 'bot', 'https://storage.googleapis.com/g-gim-canvas-image-uploads/8-e5659223-2895-4673-a4e7-38600d8b449b');
+                }, 1000);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
